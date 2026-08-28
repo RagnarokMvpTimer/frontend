@@ -86,12 +86,14 @@ export function MvpCard({ mvp }: MvpCardProps) {
             </MapName>
 
             <Controls>
-              <Control
-                onClick={() => setIsMapModalOpen(true)}
-                title={GetTranslateText('controls.show_map')}
-              >
-                <Map />
-              </Control>
+              {!mvp.fixedSpawn && (
+                <Control
+                  onClick={() => setIsMapModalOpen(true)}
+                  title={GetTranslateText('controls.show_map')}
+                >
+                  <Map />
+                </Control>
+              )}
               <Control
                 onClick={() => resetMvpTimer(mvp)}
                 title={GetTranslateText('controls.reset_timer')}

@@ -1,5 +1,4 @@
 import { HeaderTimer } from '../HeaderTimer';
-import { ServerButton } from '../ServerButton';
 import { SettingsButton } from '../SettingsButton';
 import { useSettings } from '@/contexts/SettingsContext';
 
@@ -14,13 +13,12 @@ export function Header() {
     <Container>
       <LogoContainer>
         <Logo src={mvpImg} alt='mvp' />
-        <Title>Ragnarok MVP Timer</Title>
+        <Title>uaRO MVP Timer</Title>
       </LogoContainer>
 
       <HeaderTimer use24HourFormat={use24HourFormat} />
 
       <Customization>
-        <ServerButton />
         <SettingsButton />
       </Customization>
     </Container>

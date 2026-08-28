@@ -18,8 +18,6 @@ interface SettingsContextData {
   toggleNotificationSound: () => void;
   language: string;
   changeLanguage: (id: string) => void;
-  server: string;
-  changeServer: (id: string) => void;
   //resetSettings: () => void;
 }
 
@@ -72,16 +70,6 @@ export function SettingsProvider({ children }: SettingsProviderProps) {
     [setSettings]
   );
 
-  const changeServer = useCallback(
-    (server: string) => {
-      setSettings((prev) => ({
-        ...prev,
-        server,
-      }));
-    },
-    [setSettings]
-  );
-
   /* const resetSettings = useCallback(() => {
     resetTheme();
     setSettings(DEFAULT_SETTINGS);
@@ -97,7 +85,6 @@ export function SettingsProvider({ children }: SettingsProviderProps) {
         toggle24HourFormat,
         toggleNotificationSound,
         changeLanguage,
-        changeServer,
         //resetSettings,
       }}
     >

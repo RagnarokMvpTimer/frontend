@@ -25,6 +25,7 @@
     "react-intl": "^5.24.8"
   },
   "devDependencies": {
+    "@babel/preset-typescript": "^7.29.7",
     "@types/body-scroll-lock": "^3.1.0",
     "@types/node": "^18.19.6",
     "@types/react": "^18.0.5",
@@ -42,6 +43,7 @@
     "eslint-plugin-react-hooks": "^4.5.0",
     "gh-pages": "^3.2.3",
     "prettier": "2.6.2",
+    "styled-components": "^6.5.3",
     "typescript": "^4.6.3",
     "vercel": "^32.4.1",
     "vite": "^5.0.11",

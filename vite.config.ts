@@ -23,6 +23,9 @@ export default defineConfig({
     react(),
     wyw({
       include: ['**/*.{ts,tsx}'],
+      babelOptions: {
+        presets: ['@babel/preset-typescript'],
+      },
     }),
     imagetools({
       exclude: ['./src/assets/mvp_icons_animated/**/*'],
@@ -40,8 +43,8 @@ export default defineConfig({
         enabled: process.env.NODE_ENV === 'development',
       },
       manifest: {
-        short_name: 'MVP Timer',
-        name: 'Ragnarok MVP Timer',
+        short_name: 'uaRO MVP Timer',
+        name: 'uaRO MVP Timer',
         lang: 'en',
         description: 'app to track ragnarok mvp respawn',
         display: 'standalone',

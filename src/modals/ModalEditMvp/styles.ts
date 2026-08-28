@@ -1,4 +1,4 @@
-import { ModalPrimaryButton } from '@/ui/ModalPrimaryButton';
+import { Button } from '@/ui/ModalPrimaryButton/styles';
 import { styled } from '@linaria/react';
 
 export const Modal = styled.div`
@@ -78,7 +78,7 @@ export const Footer = styled.footer`
   }
 `;
 
-export const ChangeMapButton = styled(ModalPrimaryButton)`
+export const ChangeMapButton = styled(Button)`
   font-weight: 500;
   background-color: transparent;
   border: 3px solid var(--modal_changeMap_border);

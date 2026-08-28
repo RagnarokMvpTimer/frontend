@@ -3,9 +3,7 @@ import dayjs from 'dayjs';
 import { LOCAL_STORAGE_ACTIVE_MVPS_KEY } from '@/constants';
 import { getServerData } from '@/utils';
 
-export async function loadMvpsFromLocalStorage(
-  server: string
-): Promise<IMvp[]> {
+export async function loadMvpsFromLocalStorage(): Promise<IMvp[]> {
   try {
     const data = localStorage.getItem(LOCAL_STORAGE_ACTIVE_MVPS_KEY);
     if (!data) return [];
@@ -13,12 +11,12 @@ export async function loadMvpsFromLocalStorage(
     const dataParse = JSON.parse(data);
     if (!dataParse) return [];
 
-    const savedServerData = dataParse[server];
+    const savedServerData = dataParse['uaRO'];
 
     const hasSavedServerData = !!savedServerData;
     if (!hasSavedServerData) return [];
 
-    const originalServerData = await getServerData(server);
+    const originalServerData = await getServerData();
 
     const finalData = savedServerData.map((mvp: IMvp) => ({
       ...originalServerData.find((m) => m.id === mvp.id),
@@ -35,8 +33,7 @@ export async function loadMvpsFromLocalStorage(
 }
 
 export function saveActiveMvpsToLocalStorage(
-  activeMvps: IMvp[],
-  server: string
+  activeMvps: IMvp[]
 ) {
   const data = activeMvps?.map((mvp) => ({
     id: mvp.id,
@@ -51,7 +48,7 @@ export function saveActiveMvpsToLocalStorage(
 
   const updatedActiveData = {
     ...currentData,
-    [server]: data,
+    ['uaRO']: data,
   };
 
   Object.keys(updatedActiveData).forEach(

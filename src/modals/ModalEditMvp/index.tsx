@@ -94,7 +94,7 @@ export function ModalEditMvp() {
           onChange={(e) => setNewTime(dayjs(e.target.value).toDate())}
         />
 
-        {selectedMap && (
+        {selectedMap && !mvp.fixedSpawn && (
           <>
             <Question>
               <FormattedMessage id='wheres_tombstone' />

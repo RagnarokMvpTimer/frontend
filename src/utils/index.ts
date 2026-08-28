@@ -1,5 +1,6 @@
 import type { Dayjs } from 'dayjs';
 
+import uaroData from '../data/uaro.json';
 import Question from '../assets/question.gif';
 
 function remapGlobImport(data) {
@@ -32,30 +33,8 @@ const mvpSprites = remapGlobImport(MVP_SPRITES);
 const animatedMvpSprites = remapGlobImport(ANIMATED_MVP_SPRITES);
 const mapImages = remapGlobImport(MAP_IMAGES);
 
-const SERVERS_DATA = import.meta.glob('../data/*.json', {
-  import: 'default',
-});
-
-type IServers = {
-  [key: string]: () => Promise<IMvp[]>;
-};
-
-export const SERVERS: IServers = Object.entries(SERVERS_DATA).reduce(
-  (acc, [key, value]) => {
-    const newKey = key.split('/')[2].split('.')[0];
-    acc[newKey] = value;
-    return acc;
-  },
-  {}
-);
-
-export async function getServerData(server: string) {
-  try {
-    const mvpsData = await SERVERS[server || 'iRO']();
-    return mvpsData;
-  } catch (error) {
-    return await SERVERS['iRO']();
-  }
+export async function getServerData() {
+  return uaroData as IMvp[];
 }
 
 /**

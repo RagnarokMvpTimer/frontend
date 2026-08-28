@@ -4,6 +4,7 @@ export const Container = styled.main`
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
   flex: 1;
   padding-bottom: 30px;
   background-color: var(--secondary);
@@ -14,6 +15,7 @@ export const Section = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  width: 100%;
   padding: 10px 0;
   gap: 15px;
 `;
@@ -25,18 +27,11 @@ export const SectionTitle = styled.span`
 
 export const MvpsContainer = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   grid-gap: 1.5rem;
-
-  @media (max-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  @media (max-width: ${1000 / 16}em) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: ${650 / 16}em) {
-    grid-template-columns: repeat(1, 1fr);
-  }
+  width: 100%;
+  max-width: 1600px;
+  padding: 0 24px;
+  justify-content: center;
+  justify-items: center;
 `;

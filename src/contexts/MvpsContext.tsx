@@ -8,8 +8,6 @@ import {
 } from 'react';
 import dayjs from 'dayjs';
 
-import { useSettings } from './SettingsContext';
-
 import { getMvpRespawnTime, getServerData } from '../utils';
 import {
   loadMvpsFromLocalStorage,
@@ -36,8 +34,6 @@ interface MvpsContextData {
 export const MvpsContext = createContext({} as MvpsContextData);
 
 export function MvpProvider({ children }: MvpProviderProps) {
-  const { server } = useSettings();
-
   const [isLoading, setIsLoading] = useState(true);
   const [editingMvp, setEditingMvp] = useState<IMvp>();
   const [activeMvps, setActiveMvps] = useState<IMvp[]>([]);
@@ -82,18 +78,18 @@ export function MvpProvider({ children }: MvpProviderProps) {
   useEffect(() => {
     async function loadActiveMvps() {
       setIsLoading(true);
-      const savedActiveMvps = await loadMvpsFromLocalStorage(server);
+      const savedActiveMvps = await loadMvpsFromLocalStorage();
       setActiveMvps(savedActiveMvps || []);
       setIsLoading(false);
     }
     loadActiveMvps();
-  }, [server]);
+  }, []);
 
   useEffect(() => {
     if (isLoading) return;
 
     async function filterAllMvps() {
-      const originalServerData = await getServerData(server);
+      const originalServerData = await getServerData();
       const activeSpawns = activeMvps.map((m) => m.deathMap);
       const activeIds = activeMvps.map((m) => m.id);
 
@@ -115,8 +111,8 @@ export function MvpProvider({ children }: MvpProviderProps) {
     }
 
     filterAllMvps();
-    saveActiveMvpsToLocalStorage(activeMvps, server);
-  }, [isLoading, activeMvps, server]);
+    saveActiveMvpsToLocalStorage(activeMvps);
+  }, [isLoading, activeMvps]);
 
   return (
     <MvpsContext.Provider
