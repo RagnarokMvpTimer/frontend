@@ -20,6 +20,7 @@
     "@vercel/speed-insights": "^1.0.2",
     "body-scroll-lock": "^4.0.0-beta.0",
     "dayjs": "^1.11.10",
+    "firebase": "^12.18.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-intl": "^5.24.8"

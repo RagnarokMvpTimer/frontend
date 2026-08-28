@@ -6,6 +6,7 @@ import App from './App';
 import './styles/Global';
 
 import { SettingsProvider } from './contexts/SettingsContext';
+import { TeamProvider } from './contexts/TeamContext';
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -14,7 +15,9 @@ const root = ReactDOM.createRoot(
 root.render(
   <React.StrictMode>
     <SettingsProvider>
-      <App />
+      <TeamProvider>
+        <App />
+      </TeamProvider>
     </SettingsProvider>
     <Analytics />
     <SpeedInsights />

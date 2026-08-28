@@ -1,5 +1,6 @@
 import { HeaderTimer } from '../HeaderTimer';
 import { SettingsButton } from '../SettingsButton';
+import { TeamButton } from '../TeamButton';
 import { useSettings } from '@/contexts/SettingsContext';
 
 import mvpImg from '@/assets/mvp.png';
@@ -19,6 +20,7 @@ export function Header() {
       <HeaderTimer use24HourFormat={use24HourFormat} />
 
       <Customization>
+        <TeamButton />
         <SettingsButton />
       </Customization>
     </Container>
