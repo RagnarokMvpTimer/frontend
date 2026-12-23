@@ -45,3 +45,8 @@ npm run dev
 ## 📝 License
 
 This project is under [MIT](./LICENSE) license.
+
+## 📢 Copyright
+
+All Ragnarok Online sprites and related graphical assets used in this project are copyright © Gravity Co., Ltd. All rights reserved. 
+This project is not affiliated with or endorsed by Gravity Co., Ltd.
